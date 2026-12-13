@@ -40,14 +40,14 @@
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/pending",
+      "url": "https://u.expo.dev/ac15838d-8ac5-4223-9ac8-fa299ab2ac1f",
       "requestHeaders": {
         "expo-channel-name": "production"
       }
     },
     "extra": {
       "eas": {
-        "projectId": ""
+        "projectId": "ac15838d-8ac5-4223-9ac8-fa299ab2ac1f"
       }
     }
   }
