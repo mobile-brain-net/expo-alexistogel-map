@@ -1,4 +1,4 @@
-import { Canvas, Path, Rect, Skia, Text as SkiaText, matchFont } from '@shopify/react-native-skia';
+import { Canvas, Line, Rect, Text as SkiaText, matchFont, vec } from '@shopify/react-native-skia';
 import { Platform, useWindowDimensions } from 'react-native';
 import { mapInk } from '../theme/mapInk';
 import type { MapLeg } from './mapKinds';
@@ -21,13 +21,23 @@ export function MapFoldView({ legs }: { legs: readonly MapLeg[] }) {
       <Rect x={0} y={0} width={width} height={height} color={mapInk.paper} />
       {legs.map((leg, i) => {
         const pts = ROUTES[i] ?? ROUTES[0];
-        const path = Skia.Path.Make();
-        path.moveTo(pts[0][0] * width, pts[0][1] * height);
-        for (let p = 1; p < pts.length; p += 1) {
-          path.lineTo(pts[p][0] * width, pts[p][1] * height);
-        }
         const color = leg.state === 'ink' ? mapInk.ink : mapInk.faint;
-        return <Path key={leg.id} path={path} color={color} style="stroke" strokeWidth={leg.state === 'ink' ? 6 : 3} />;
+        const strokeWidth = leg.state === 'ink' ? 6 : 3;
+        const segments = [];
+        for (let p = 1; p < pts.length; p += 1) {
+          const a = pts[p - 1];
+          const b = pts[p];
+          segments.push(
+            <Line
+              key={`${leg.id}-${p}`}
+              p1={vec(a[0] * width, a[1] * height)}
+              p2={vec(b[0] * width, b[1] * height)}
+              color={color}
+              strokeWidth={strokeWidth}
+            />,
+          );
+        }
+        return segments;
       })}
       <SkiaText
         x={20}
