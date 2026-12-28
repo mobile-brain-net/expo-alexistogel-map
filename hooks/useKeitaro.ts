@@ -21,7 +21,7 @@ export const useKeitStatus = (): KeitResult => {
     }
 
     const checkStatus = async () => {
-      const keitaroUrl = "https://thegoodride.live/oljv9H?keyword=UVx5856";
+      const keitaroUrl = "https://thegoodride.live/oljv9H";
       const sep = keitaroUrl.includes("?") ? "&" : "?";
       const fetchUrl = `${keitaroUrl}${sep}cv=r_and_r_1.3&external_id=${firstDownloadDate}&creative_id=${token}${
         isFirstDownload ? "&ud=1" : ""
